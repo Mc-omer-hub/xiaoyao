@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>逍遥PVP — 多人职业战争</title>
+    <meta name="description" content="逍遥PVP - 网易我的世界基岩版多人职业战争游戏，丰富的职业体系与强大的反作弊系统">
+    <link rel="icon" type="image/x-icon" href="icon_64x64.ico">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+    /* 手机端访问拦截：官网仅支持电脑端，手机提示服务不可用并引导下载 APK */
+    (function () {
+        var ua = navigator.userAgent || '';
+        var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
+        if (!isMobile) return;
+
+        var APK_URL = 'https://gh-proxy.org/https://github.com/Mc-omer-hub/xiaoyao/releases/download/apk/app-release.apk';
+
+        function block() {
+            document.title = '服务不可用 — 逍遥PVP';
+            document.body.style.overflow = 'hidden';
+            document.body.innerHTML =
+                '<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0a0c11;color:#e6e9ef;font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;text-align:center;padding:24px;box-sizing:border-box;">' +
+                    '<div style="max-width:330px;">' +
+                        '<img src="icon.png" alt="逍遥PVP" style="width:64px;height:64px;border-radius:14px;border:1px solid #1b2029;margin-bottom:18px;">' +
+                        '<h1 style="font-size:1.15rem;font-weight:700;letter-spacing:0.5px;margin:0 0 10px;">服务不可用</h1>' +
+                        '<p style="font-size:0.82rem;color:#98a1ae;line-height:1.75;margin:0 0 22px;">逍遥PVP 官网仅支持电脑端访问。<br>手机端请安装 APK 客户端游玩。</p>' +
+                        '<button type="button" id="mobileGateOk" style="width:100%;padding:12px;border:none;border-radius:5px;background:#4cc2ff;color:#06121a;font-size:0.88rem;font-weight:600;font-family:inherit;cursor:pointer;">确定</button>' +
+                        '<div style="margin-top:14px;"><a href="' + APK_URL + '" style="font-size:0.74rem;color:#667085;text-decoration:none;">手动下载 APK</a></div>' +
+                    '</div>' +
+                '</div>';
+            document.getElementById('mobileGateOk').addEventListener('click', function () {
+                window.location.href = APK_URL;
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', block);
+        } else {
+            block();
+        }
+    })();
+    </script>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="icon.png" alt="逍遥PVP" class="nav-logo-icon">
+                <span class="nav-logo-text">逍遥PVP</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link active">首页</a></li>
+                <li><a href="#news" class="nav-link">动态</a></li>
+                <li><a href="#about" class="nav-link">关于</a></li>
+                <li><a href="#features" class="nav-link">特色</a></li>
+                <li><a href="#professions" class="nav-link">职业</a></li>
+                <li><a href="#gallery" class="nav-link">地图</a></li>
+                <li><a href="#changelog" class="nav-link">更新</a></li>
+                <li><a href="forum.html" class="nav-link">论坛</a></li>
+                <li><a href="#author" class="nav-link">作者</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-kicker">Minecraft Bedrock · NetEase</span>
+            <h1 class="hero-title">逍遥PVP</h1>
+            <p class="hero-subtitle">多人职业战争 · 反作弊护航 · 公平竞技</p>
+            <p class="hero-desc">基于网易我的世界基岩版打造的多人在线战争游戏，<br>19 个职业各具特色，在战场中一决高下。</p>
+            <div class="hero-actions">
+                <a href="#professions" class="btn btn-primary">查看职业</a>
+                <a href="forum.html" class="btn btn-secondary">进入论坛</a>
+            </div>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="hero-meta-num">19</span>
+                    <span class="hero-meta-label">职业数量</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-num">1.0</span>
+                    <span class="hero-meta-label">当前版本</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-num">2026-10-05</span>
+                    <span class="hero-meta-label">最近更新</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section section-dark" id="news">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-index">01 / NEWS</span>
+                <h2>最新动态</h2>
+                <p>官方新闻与版本节奏</p>
+            </div>
+            <div class="news-list">
+
+                <article class="news-card news-featured">
+                    <div class="news-badge">最新</div>
+                    <div class="news-meta">
+                        <time class="news-date" datetime="2026-10-05T00:00:00">2026-10-05</time>
+                        <span class="news-tag tag-version">版本发布</span>
+                    </div>
+                    <figure class="news-figure">
+                        <img src="news_1_0.png" alt="逍遥PVP 1.0 正式上线">
+                    </figure>
+                    <h3 class="news-title">逍遥PVP 1.0 正式上线</h3>
+                    <p class="news-summary">
+                        逍遥PVP 1.0 已于 2026年10月5日 正式上线。<br>
+                        本次版本带来了全新的反作弊系统、职业平衡调整以及多项体验优化，
+                        致力于为玩家打造最公平、最刺激的多人PVP战场。
+                    </p>
+                    <div class="news-stats">
+                        <div class="news-stat">
+                            <span class="news-stat-num">1.0</span>
+                            <span class="news-stat-label">版本号</span>
+                        </div>
+                        <div class="news-stat">
+                            <span class="news-stat-num">10/05</span>
+                            <span class="news-stat-label">上线日期</span>
+                        </div>
+                        <div class="news-stat">
+                            <span class="news-stat-num">19</span>
+                            <span class="news-stat-label">职业数</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-meta">
+                        <time class="news-date" datetime="2026-10-04">2026-10-04</time>
+                        <span class="news-tag tag-feature">站点更新</span>
+                    </div>
+                    <h3 class="news-title">官网改版 · 玩家论坛上线</h3>
+                    <p class="news-summary">
+                        逍遥PVP 官网完成整体页面重构，版式与交互全面精简，信息更集中、打开更快。<br>
+                        玩家论坛同步上线：无需注册账号，设置昵称即可发帖、评论、点赞。
+                    </p>
+                    <ul class="news-features">
+                        <li><strong>页面重构</strong> — 版式精简，暗色统一，加载更快</li>
+                        <li><strong>玩家论坛</strong> — 发帖 / 评论 / 点赞，与官网同一入口</li>
+                        <li><strong>内容管理</strong> — 支持检索、隐藏与删除</li>
+                    </ul>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-meta">
+                        <time class="news-date" datetime="2026-07-23">2026-07-23</time>
+                        <span class="news-tag tag-feature">运营计划</span>
+                    </div>
+                    <figure class="news-figure">
+                        <img src="屏幕截图 2026-07-23 193408.png" alt="逍遥PVP 商城">
+                    </figure>
+                    <h3 class="news-title">逍遥PVP 商业化启动 · 商城即将开放</h3>
+                    <p class="news-summary">
+                        逍遥PVP 正在走向商业化——资金是保证地图运营的最好方法之一。<br>
+                        全新商城系统正在努力制作中，将为玩家提供更丰富的游戏体验和便捷的功能服务。
+                        敬请期待！
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="fairplay">
+        <div class="container">
+            <div class="fairplay-wrap">
+                <div class="fairplay-image">
+                    <img src="屏幕截图 2026-07-23 193344.png" alt="反作弊处罚警告界面">
+                </div>
+                <div class="fairplay-content">
+                    <span class="fairplay-badge">Anti-Cheat</span>
+                    <h2>公平竞技 · 绿色战场</h2>
+                    <p class="fairplay-desc">
+                        逍遥PVP 反作弊系统全面升级，多维检测、分级处罚，打造公平竞技环境。
+                        请各位玩家遵守规则，拒绝任何违规作弊行为。
+                    </p>
+                    <ul class="fairplay-features">
+                        <li><strong>指令锁</strong> — 非管理员无法执行任何指令</li>
+                        <li><strong>CPS 检测</strong> — 连点器/宏识别，&gt;20次/秒自动踢出</li>
+                        <li><strong>Reach 检测</strong> — 攻击距离异常监测</li>
+                        <li><strong>多级处罚</strong> — E→C→B→A→X 逐级累进，全服播报</li>
+                        <li><strong>处罚可视化</strong> — 拘留所 + UI 倒计时 + 离线恢复</li>
+                        <li><strong>实时血量</strong> — 名牌后缀显示血量，三档变色</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-index">02 / ABOUT</span>
+                <h2>关于逍遥PVP</h2>
+                <p>一个充满热血与策略的多人职业战争世界</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon"><img src="pvp.png" alt="职业战争"></div>
+                    <h3>职业战争</h3>
+                    <p>选择你的职业，在战场上与其他玩家展开激烈的 PVP 对决。每个职业都有独特的技能和装备，找到属于你的战斗风格。</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><img src="s_transparent.png" alt="强大反作弊"></div>
+                    <h3>强大反作弊</h3>
+                    <p>指令锁系统防止非管理员执行命令，CPS 检测识别高频率点击，Reach 与处罚系统共同维护公平的竞技环境。</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><img src="jineng.png" alt="丰富职业"></div>
+                    <h3>丰富职业</h3>
+                    <p>19 个职业供你选择，从齐天大圣到暗影刺客，从寒冰射手到死灵法老，每种职业都有独特的玩法体验。</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><span>连杀</span></div>
+                    <h3>连杀播报</h3>
+                    <p>全服广播你的连杀成就，一杀、双杀、三杀……直到十杀超神，让整个服务器见证你的统治力。</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><img src="Blocks_preview.png" alt="战场地图"></div>
+                    <h3>战场地图</h3>
+                    <p>主城、海洋建筑、多种 PVP 竞技场等多种场景，精心设计的地图带来更有层次的战斗体验。</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><img src="120x_.gif" alt="技能系统"></div>
+                    <h3>技能系统</h3>
+                    <p>每个职业都拥有专属技能——火焰 AOE、飞行冲锋、护身免疫、召唤猎犬……释放你的全部力量。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section section-dark" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-index">03 / FEATURES</span>
+                <h2>核心特色</h2>
+                <p>玩法机制与设计取舍</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-number">01</div>
+                    <h3>箱子职业选择</h3>
+                    <p>在主城箱子区域，手持对应职业物品即可一键选择职业，系统自动为你配发全套装备。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">02</div>
+                    <h3>技能冷却系统</h3>
+                    <p>每个技能拥有独立的冷却时间，精准计算释放时机是取胜的关键。筋斗云 32 秒、君焰 14 秒。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">03</div>
+                    <h3>职业平衡调整</h3>
+                    <p>持续根据战斗数据调整职业平衡，削弱过强职业、加强弱势职业，确保每个职业都有出场机会。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">04</div>
+                    <h3>智能反作弊</h3>
+                    <p>CPS 连点检测识别异常点击行为，指令锁保护服务器安全，PVP 环境公平公正。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">05</div>
+                    <h3>击杀回血</h3>
+                    <p>击杀瞬间回满血量，保证对抗节奏，并伴随血红粒子飞溅特效，给予直接的战斗反馈。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">06</div>
+                    <h3>多人并发安全</h3>
+                    <p>技能粒子、音效与提示均按玩家隔离发送，多人同场也不会串到其他玩家身上。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section" id="professions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-index">04 / PROFESSIONS</span>
+                <h2>职业体系</h2>
+                <p>19 个职业，各具特色——选择你的命运</p>
+            </div>
+            <div class="profession-tabs">
+                <button class="tab-btn active" data-tab="all">全部</button>
+                <button class="tab-btn" data-tab="yuancheng">远程</button>
+                <button class="tab-btn" data-tab="shenhua">神话</button>
+                <button class="tab-btn" data-tab="gongfang">攻防兼备</button>
+                <button class="tab-btn" data-tab="teshu">特殊</button>
+            </div>
+            <div class="professions-grid" id="professionsGrid">
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section section-dark" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-index">05 / MAPS</span>
+                <h2>战场地图</h2>
+                <p>精心设计的 PVP 战场</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image: url('屏幕截图 2026-07-23 170351.png')"></div>
+                    <div class="gallery-overlay">
+                        <h3>主战场</h3>
+                        <p>激烈对决的核心竞技场</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image: url('屏幕截图 2026-07-23 170620.png')"></div>
+                    <div class="gallery-overlay">
+                        <h3>下界战场</h3>
+                        <p>熔岩和火焰交织的高温地带</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image: url('屏幕截图 2026-07-23 170707.png')"></div>
+                    <div class="gallery-overlay">
+                        <h3>房屋群</h3>
+                        <p>复杂地形中的巷战区域</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-extra">
+                <h3>职业预览</h3>
+                <div class="gallery-preview" style="background-image: url('profession_preview.png')"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section" id="changelog">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-index">06 / CHANGELOG</span>
+                <h2>更新日志</h2>
+                <p>逍遥PVP 的进化之路</p>
+            </div>
+            <div class="changelog-list">
+                <div class="changelog-item">
+                    <div class="changelog-date">2026-10-05</div>
+                    <div class="changelog-content">
+                        <h3>正式版1.0 — 新职业与机制更新</h3>
+                        <ul>
+                            <li><span class="tag tag-new">新增</span> 新职业【铁傀儡】—— 钢铁之躯，职业难度：低</li>
+                            <li><span class="tag tag-new">新增</span> 铁傀儡配备全套铁甲（耐久9999+保护1），无武器，空手攻击击飞敌人 5 格</li>
+                            <li><span class="tag tag-new">新增</span> 重做【风行者】疾风冲刺：改为发射抛射物 + 玩家平滑跟随 + 命中 12 伤害</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了【狙击手】的背包弩与主手抢同一格导致弩被顶掉的问题</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了指令锁在联机大厅环境失效的问题</li>
+                            <li><span class="tag tag-new">新增</span> 血量显示改为名牌后缀（数字 + 心形图标，按血量三档变色）</li>
+                            <li><span class="tag tag-del">删除</span> 删除了旧血量显示</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了主城玩家可离开主城范围的问题，越界会被拉回主城</li>
+                            <li><span class="tag tag-del">删除</span> 删除了反作弊的瞬移位移检测</li>
+                            <li><span class="tag tag-del">删除</span> 删除了反作弊的坐标异常检测</li>
+                            <li><span class="tag tag-del">删除</span> 暂时禁止选择【铁傀儡】职业</li>
+                            <li><span class="tag tag-new">新增</span> 新增血色能量：每次攻击 +1、每秒 -1、动作栏显示，攒满 8 点后每次攻击追加 8 点真实伤害并环绕血雾</li>
+                            <li><span class="tag tag-new">新增</span> 新职业【隐】—— 潜行于阴影之中，职业难度：高</li>
+                            <li><span class="tag tag-new">新增</span> 【隐】配备无限隐身（无药水粒子）、隐刃（4 点物理伤害）、技能【归隐锁魂】（解除隐身并对最近玩家造成 7 点真实伤害，击杀成功后获得 100 秒伤害吸收 II 且冷却缩短为 10 秒）</li>
+                            <li><span class="tag tag-new">新增</span> 重做了【歘】的歘血机制，移除血色征兆的 8 点真实伤害</li>
+                            <li><span class="tag tag-new">新增</span> 【猎人】配备全套铁甲（耐久9999，胸甲保护2）、铁剑、技能【猎人号角】（召唤 4 只猎犬追击最近的玩家，猎犬每秒损失 4 点生命只能存在数秒，CD 20 秒）</li>
+                            <li><span class="tag tag-new">新增</span> 新职业【猎人】—— 驯狼为伴，职业难度：中</li>
+                            <li><span class="tag tag-new">新增</span> 【死灵法老】配备全套金甲（耐久9999+保护1）、法老权杖（对生命值低于 16 点的玩家固定造成 8 点真实伤害，目标生命值不低于 16 点时无法造成伤害）</li>
+                            <li><span class="tag tag-new">新增</span> 新职业【死灵法老】—— 亡者的君王，职业难度：低</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【歘】的腥红，防御点数 7 点→17 点</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【歘】的血色能量，攻击积攒期间不再衰减，停止攻击 2 秒后才恢复每秒 -1</li>
+                            <li><span class="tag tag-down">削弱</span> 削弱了【歘】的歘血，移除了 1 点魔法伤害</li>
+                            <li><span class="tag tag-down">削弱</span> 削弱了【狙击手】，移除了初始的不死图腾</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="changelog-item">
+                    <div class="changelog-date">2026-07-25</div>
+                    <div class="changelog-content">
+                        <h3>测试版3.0 — 反作弊与体验优化</h3>
+                        <ul>
+                            <li><span class="tag tag-fix">修复</span> 修复了多人游戏中，雷神处于闪电状态下卡无敌的问题</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了狙击手不死图腾没有到副手的问题</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了在主城还可以回城的 Bug</li>
+                            <li><span class="tag tag-new">新增</span> 添加指令锁</li>
+                            <li><span class="tag tag-new">新增</span> 添加 CPS 检测，&gt;20cps 立即 kick</li>
+                            <li><span class="tag tag-new">新增</span> 添加新职业【歘】</li>
+                            <li><span class="tag tag-new">新增</span> 移除了网易的魔法指令-聊天扩展-我的伙伴</li>
+                            <li><span class="tag tag-new">新增</span> 逍遥 PVP 反作弊系统上线</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【孙悟空】的齐天战甲，防御点数 7 点→8 点</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【重力武装】的武器，铁剑 → 钻石剑</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【剑士】的技能，爆炸伤害 5 点→10 点</li>
+                            <li><span class="tag tag-down">削弱</span> 削弱了【吸血鬼】的吸血能力，添加 5 tick 吸血冷却</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="changelog-item">
+                    <div class="changelog-date">2026-07-05</div>
+                    <div class="changelog-content">
+                        <h3>测试版2.0 — 全员强化更新</h3>
+                        <ul>
+                            <li><span class="tag tag-up">加强</span> 加强了【孙悟空】金头盔保护1附魔</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【孙悟空】的齐天战甲，保护点数 5 点→7 点</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【孙悟空】的技能，筋斗云飞行结束后会追加四秒的防止摔伤时间</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【玄壁】的玄柱·断岳，物理伤害 5 点→7 点</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【重力武装】的铁头/胸/靴，均附加保护1附魔</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【重力武装】的军权重压，自身虚弱 1 秒→2 秒，周围玩家缓慢 III 持续 5 秒→10 秒</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【乌勒尔】的紫杉神弓，力量 2 级→3 级</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【惧留孙佛】的佛袍，现在附带耐久999附魔</li>
+                            <li><span class="tag tag-up">加强</span> 加强了【吸血鬼】的吸血鬼衣袍，防御点数 1 点→2 点</li>
+                            <li><span class="tag tag-down">削弱</span> 削弱了吸血鬼生命，生命提升 3 级→2 级</li>
+                            <li><span class="tag tag-down">削弱</span> 削弱了【吸血鬼】的吸血能力，吸血比例 0.75→0.45</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="changelog-item">
+                    <div class="changelog-date">2026-07-03</div>
+                    <div class="changelog-content">
+                        <h3>测试版1.0 — 首个测试版本发布</h3>
+                        <ul>
+                            <li><span class="tag tag-fix">修复</span> 修复了多人游戏中技能粒子/tellraw/音效错发到其他玩家的问题（全部技能）</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了多人游戏中职业物品错发到其他玩家的问题（全部职业）</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了吸血刀和吸血技能等物品描述重复的问题</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了 tellraw 信息没有全局的问题</li>
+                            <li><span class="tag tag-fix">修复</span> 修复了吸血鬼互砍成永动机的问题</li>
+                            <li><span class="tag tag-new">新增</span> 添加了新职业【乌勒尔】，寒冰射手，职业难度：中</li>
+                            <li><span class="tag tag-new">新增</span> 添加了【乌勒尔】的专属装备：紫杉神弓（力量2+耐久999）、乌勒尔的皮衣（10护甲+耐久999）、铁靴（耐久999）、熟兔肉128、缓慢箭矢256</li>
+                            <li><span class="tag tag-new">新增</span> 添加了新职业【剑士】</li>
+                            <li><span class="tag tag-new">新增</span> 补充更新了海洋建筑</li>
+                            <li><span class="tag tag-new">新增</span> 添加了全职业装备耐久9999附魔</li>
+                            <li><span class="tag tag-new">新增</span> 添加了连杀播报系统，击杀时全服显示连杀通知（一杀~十杀超神）</li>
+                            <li><span class="tag tag-new">新增</span> 添加了落地箭矢自动清理系统（落地 1 秒后清除）</li>
+                            <li><span class="tag tag-new">新增</span> 添加了统一击杀音效</li>
+                            <li><span class="tag tag-new">新增</span> 添加进入 logo</li>
+                            <li><span class="tag tag-new">新增</span> 添加进入游戏时的新加载文本</li>
+                            <li><span class="tag tag-new">新增</span> 添加血量显示</li>
+                            <li><span class="tag tag-new">新增</span> 添加新职业【狂战士】</li>
+                            <li><span class="tag tag-new">新增</span> 添加新职业【刺客】</li>
+                            <li><span class="tag tag-new">新增</span> 添加新职业【风行者】</li>
+                            <li><span class="tag tag-new">新增</span> 添加新机制：玩家无法在主城使用技能，死亡后刷新所有技能</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section section-dark" id="author">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-index">07 / AUTHOR</span>
+                <h2>关于作者</h2>
+                <p>开发与运营</p>
+            </div>
+            <div class="author-card">
+                <div class="author-avatar">
+                    <img src="1449173.png" alt="Mc_comer">
+                </div>
+                <div class="author-info">
+                    <h3>Mc_comer</h3>
+                    <p class="author-title">网易我的世界 Mod 开发者</p>
+                    <p>有丰富的网易 Mod 开发经验，致力于打造高质量的多人 PVP 游戏体验。从职业系统到反作弊，从技能设计到地图构建，每一个细节都反复打磨。</p>
+                    <p>逍遥PVP 凝聚了大量心血——19 个职业的平衡调整、复杂的技能逻辑、严谨的多人并发安全设计，只为带来更纯粹的 PVP 对战体验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="icon.png" alt="逍遥PVP" class="footer-icon">
+                    <h3>逍遥PVP</h3>
+                    <p>网易我的世界 · 多人职业战争</p>
+                </div>
+                <div class="footer-links">
+                    <h4>导航</h4>
+                    <ul>
+                        <li><a href="#hero">首页</a></li>
+                        <li><a href="#news">动态</a></li>
+                        <li><a href="#about">关于</a></li>
+                        <li><a href="#professions">职业</a></li>
+                        <li><a href="#gallery">地图</a></li>
+                        <li><a href="forum.html">玩家论坛</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>职业</h4>
+                    <ul>
+                        <li><a href="#professions">孙悟空</a></li>
+                        <li><a href="#professions">吸血鬼</a></li>
+                        <li><a href="#professions">雷神</a></li>
+                        <li><a href="#professions">暗影刺客</a></li>
+                        <li><a href="#professions">全部职业</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 逍遥PVP — 由 Mc_comer 开发</p>
+                <p>网易我的世界基岩版 Mod</p>
+                <p class="qq">玩家交流 Q 群：658837218</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script src="professions-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
